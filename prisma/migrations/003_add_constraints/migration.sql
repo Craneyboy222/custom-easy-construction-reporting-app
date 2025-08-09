@@ -1,0 +1,1 @@
+ALTER TABLE Users ADD CONSTRAINT chk_role CHECK (role IN ('Admin', 'Project Manager', 'Field Worker')); ALTER TABLE Tasks ADD CONSTRAINT chk_status CHECK (status IN ('Pending', 'In Progress', 'Completed'));

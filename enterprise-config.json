@@ -1,0 +1,16 @@
+{
+  "security": {
+    "encryption": "AES-256",
+    "authentication": "JWT",
+    "rateLimit": {
+      "windowMs": 15 * 60 * 1000,
+      "max": 100
+    }
+  },
+  "performance": {
+    "cache": {
+      "enabled": true,
+      "type": "redis"
+    }
+  }
+}

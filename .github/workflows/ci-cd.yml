@@ -1,0 +1,33 @@
+name: CI/CD Pipeline
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+    - name: Install dependencies
+      run: npm install
+    - name: Run tests
+      run: npm test
+    - name: Build Docker images
+      run: |
+        docker build -t enterprise-app-frontend ./frontend
+        docker build -t enterprise-app-backend ./backend
+    - name: Push Docker images
+      run: |
+        docker push enterprise-app-frontend
+        docker push enterprise-app-backend
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Deploy to Kubernetes
+      uses: azure/k8s-actions@v1
+      with:
+        manifests: |
+          k8s/deployment.yaml
+          k8s/blue-green-deployment.yaml

@@ -1,0 +1,1 @@
+CREATE INDEX idx_users_email ON Users(email); CREATE INDEX idx_projects_user_id ON Projects(user_id); CREATE INDEX idx_reports_project_id ON Reports(project_id); CREATE INDEX idx_tasks_project_id ON Tasks(project_id); CREATE INDEX idx_media_report_id ON Media(report_id);

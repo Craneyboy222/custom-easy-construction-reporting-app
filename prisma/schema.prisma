@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  name         String
+  email        String  @unique
+  passwordHash String  @map("password_hash")
+  role         String
+  projects     Project[]
+  reports      Report[]
+  tasks        Task[]
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  startDate   DateTime @map("start_date")
+  endDate     DateTime @map("end_date")
+  userId      Int      @map("user_id")
+  user        User     @relation(fields: [userId], references: [id])
+  reports     Report[]
+  tasks       Task[]
+
+  @@index([userId])
+}
+
+model Report {
+  id        Int      @id @default(autoincrement())
+  projectId Int      @map("project_id")
+  userId    Int      @map("user_id")
+  reportDate DateTime @map("report_date")
+  content   String
+  project   Project  @relation(fields: [projectId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+  media     Media[]
+
+  @@index([projectId, userId])
+}
+
+model Task {
+  id          Int    @id @default(autoincrement())
+  projectId   Int    @map("project_id")
+  description String
+  assignedTo  Int    @map("assigned_to")
+  status      String
+  project     Project @relation(fields: [projectId], references: [id])
+  user        User    @relation(fields: [assignedTo], references: [id])
+
+  @@index([projectId, assignedTo])
+}
+
+model Media {
+  id       Int    @id @default(autoincrement())
+  reportId Int    @map("report_id")
+  mediaType String @map("media_type")
+  url      String
+  report   Report @relation(fields: [reportId], references: [id])
+
+  @@index([reportId])
+}

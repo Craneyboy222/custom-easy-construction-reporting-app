@@ -1,0 +1,10 @@
+{
+  "agent": {
+    "model": "gpt-4",
+    "capabilities": ["nlp", "image-processing"],
+    "settings": {
+      "responseTime": "fast",
+      "accuracy": "high"
+    }
+  }
+}
